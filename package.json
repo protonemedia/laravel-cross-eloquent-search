@@ -1,0 +1,20 @@
+{
+    "name": "laravel-cross-model-search-docs-workspace",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@11.5.0",
+    "engines": {
+        "node": ">=24",
+        "pnpm": ">=11.5.0"
+    },
+    "scripts": {
+        "docs:dev": "pnpm --filter laravel-cross-model-search-docs docs:dev",
+        "docs:build": "pnpm --filter laravel-cross-model-search-docs docs:build",
+        "docs:preview": "pnpm --filter laravel-cross-model-search-docs docs:preview",
+        "docs:check-links": "node docs/scripts/check-links.mjs",
+        "docs:check-rust": "node docs/scripts/check-rust-examples.mjs",
+        "docs:check-php": "node docs/scripts/check-php-examples.mjs",
+        "docs:check-go": "go -C docs/scripts/go-examples test ./...",
+        "docs:check-agree": "node docs/scripts/check-examples-agree.mjs"
+    }
+}

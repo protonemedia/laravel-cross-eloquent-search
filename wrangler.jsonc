@@ -1,0 +1,15 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "laravel-cross-model-search-docs",
+    "compatibility_date": "2026-11-15",
+    // The production docs build lives in docs/dist/open-source-docs/laravel-cross-model-search, so the
+    // assets directory maps straight onto these URLs.
+    "routes": [
+        { "pattern": "protone.media/open-source-docs/laravel-cross-model-search", "zone_name": "protone.media" },
+        { "pattern": "protone.media/open-source-docs/laravel-cross-model-search/*", "zone_name": "protone.media" },
+    ],
+    "assets": {
+        "directory": "docs/dist",
+        "not_found_handling": "404-page",
+    },
+}

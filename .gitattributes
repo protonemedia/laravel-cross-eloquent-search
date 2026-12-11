@@ -9,3 +9,9 @@
 /.scrutinizer.yml   export-ignore
 /tests              export-ignore
 /.editorconfig      export-ignore
+/.github            export-ignore
+/docs               export-ignore
+/package.json       export-ignore
+/pnpm-lock.yaml     export-ignore
+/pnpm-workspace.yaml export-ignore
+/wrangler.jsonc     export-ignore

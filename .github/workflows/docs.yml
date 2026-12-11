@@ -1,0 +1,78 @@
+name: docs
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # The Laravel Rust examples compile and run against the crate's main branch.
+      - name: Checkout the Laravel Rust crate
+        uses: actions/checkout@v4
+        with:
+          repository: protonemedia/laravel-rust-cross-model-search
+          path: laravel-rust-cross-model-search
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: docs/scripts/go-examples/go.mod
+          cache-dependency-path: docs/scripts/go-examples/go.sum
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the site
+        run: pnpm docs:build
+
+      - name: Check links
+        run: pnpm docs:check-links
+
+      # The Laravel Go examples compile against the module version that docs/scripts/go-examples/go.mod requires.
+      - name: Check Laravel Go examples
+        run: pnpm docs:check-go
+
+      - name: Check Laravel Rust examples
+        run: pnpm docs:check-rust laravel-rust-cross-model-search
+
+      # The Laravel PHP checks write into the package they run in, so they get a copy without Git.
+      - name: Install a copy of the Laravel PHP package
+        run: |
+          mkdir "$RUNNER_TEMP/laravel-cross-eloquent-search"
+          git ls-files | tar -cf - -T - | tar -xf - -C "$RUNNER_TEMP/laravel-cross-eloquent-search"
+          composer install --working-dir="$RUNNER_TEMP/laravel-cross-eloquent-search" --no-interaction --no-progress --prefer-dist
+
+      - name: Check Laravel PHP examples
+        run: pnpm docs:check-php "$RUNNER_TEMP/laravel-cross-eloquent-search"
+
+      - name: Check that the examples agree
+        run: pnpm docs:check-agree "$RUNNER_TEMP/laravel-cross-eloquent-search"
