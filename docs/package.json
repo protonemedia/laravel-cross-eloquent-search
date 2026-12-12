@@ -1,0 +1,21 @@
+{
+    "name": "laravel-cross-model-search-docs",
+    "private": true,
+    "scripts": {
+        "docs:dev": "vitepress dev --host 127.0.0.1 --port 5180 --strictPort",
+        "docs:build": "inertiaui-vitepress-build --redirects .vitepress/redirects",
+        "docs:preview": "vitepress preview --host 127.0.0.1 --port 5180 --strictPort"
+    },
+    "dependencies": {
+        "@inertiaui/docs-theme": "github:inertiaui/docs-theme#main",
+        "@tailwindcss/vite": "^4.3.0",
+        "tailwindcss": "^4.3.0",
+        "vitepress": "^1.6.4",
+        "vitepress-plugin-llms": "^1.13.3",
+        "vue": "^3.5.0"
+    },
+    "devDependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    }
+}
