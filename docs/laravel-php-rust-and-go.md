@@ -14,8 +14,8 @@ Every implementation searches several models with one union query, sorts and pag
 | | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
 | Package | Laravel Cross Eloquent Search | Cross Model Search for Laravel Rust | Cross Model Search for Laravel Go |
-| Status | Stable, version 3 | Beta, version 0.2.0-beta.1 | Beta, version 0.1.0-beta.1 |
-| [Install](/installation#installing-the-package) | `composer require protonemedia/laravel-cross-eloquent-search` | `cargo add laravel-cross-model-search@0.2.0-beta.1` | `go get github.com/protonemedia/laravel-go-cross-model-search@v0.1.0-beta.1` |
+| Status | Stable, version 3 | Beta, version 0.3.0-beta.1 | Beta, version 0.1.0-beta.1 |
+| [Install](/installation#installing-the-package) | `composer require protonemedia/laravel-cross-eloquent-search` | `cargo add laravel-cross-model-search@0.3.0-beta.1` | `go get github.com/protonemedia/laravel-go-cross-model-search@v0.1.0-beta.1` |
 | Register | Laravel discovers the service provider, which registers the `Search` facade | Nothing to register | Nothing to register |
 | [Result type](/installation#declaring-the-result-type) | Eloquent models in a collection | An enum with a variant per model and `#[derive(SearchResult)]` | The model values in a `[]any` |
 | Database driver | The application's Laravel connection | The application's Laravel Rust connection, with the `database-sqlite`, `database-postgres`, or `database-mysql` feature | The connection of the context you pass, such as the request |
