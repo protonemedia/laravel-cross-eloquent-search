@@ -14,8 +14,8 @@ Every implementation searches several models with one union query, sorts and pag
 | | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
 | Package | Laravel Cross Eloquent Search | Cross Model Search for Laravel Rust | Cross Model Search for Laravel Go |
-| Status | Stable, version 3 | Beta, version 0.3.0-beta.1 | Beta, version 0.1.0-beta.1 |
-| [Install](/installation#installing-the-package) | `composer require protonemedia/laravel-cross-eloquent-search` | `cargo add laravel-cross-model-search@0.3.0-beta.1` | `go get github.com/protonemedia/laravel-go-cross-model-search@v0.1.0-beta.1` |
+| Status | Stable, version 3 | Beta, version 0.3.0-beta.1 | Beta, version 0.1.0-beta.2 |
+| [Install](/installation#installing-the-package) | `composer require protonemedia/laravel-cross-eloquent-search` | `cargo add laravel-cross-model-search@0.3.0-beta.1` | `go get github.com/protonemedia/laravel-go-cross-model-search@v0.1.0-beta.2` |
 | Register | Laravel discovers the service provider, which registers the `Search` facade | Nothing to register | Nothing to register |
 | [Result type](/installation#declaring-the-result-type) | Eloquent models in a collection | An enum with a variant per model and `#[derive(SearchResult)]` | The model values in a `[]any` |
 | Database driver | The application's Laravel connection | The application's Laravel Rust connection, with the `database-sqlite`, `database-postgres`, or `database-mysql` feature | The connection of the context you pass, such as the request |
@@ -29,7 +29,7 @@ Every implementation searches several models with one union query, sorts and pag
 | [Constrain a model](/columns-and-relationships#constraints-and-scoped-queries) | `add(Post::published(), 'title')` | `add_query(Post::query().filter(Post::is_published()), Post::title)` | `AddQuery(model.Query[models.Post]().Scope(models.Published), "title")` |
 | [Several columns](/columns-and-relationships#multiple-columns-per-model) | `['title', 'body']` | `(Post::title, Post::body)` | `"title", "body"` |
 | [Relationships](/columns-and-relationships#search-through-nested-relationships) | `'posts.user.biography'` | `through(Video::posts, through(Post::user, User::biography))` | `"posts.user.biography"`, or `Through[models.Video, models.User]("posts.user", "biography")` |
-| [Full-text relationships](/columns-and-relationships#searching-relationships) | `['posts' => ['title', 'body']]` | `through(Page::posts, (Post::title, Post::body))` | `WhereHas` with `db.FullText` on the model's query |
+| [Full-text relationships](/columns-and-relationships#searching-relationships) | `['posts' => ['title', 'body']]` | `through(Page::posts, (Post::title, Post::body))` | `HasWhere` with `db.FullText` on the model's query |
 | [Order column](/searching#ordering-by-a-column) | Third argument of `add`, or `orderBy('published_at')` after `add` | `order_by(Post::published_at)` | `OrderBy("published_at")` after `Add` |
 | [Order by model](/searching#ordering-by-model-type) | `orderByModel([Post::class, Video::class])` | `order_by_model::<(Post, Video)>()` | `OrderByModel(models.Post{}, models.Video{})` |
 | [Full-text mode](/columns-and-relationships#full-text-search) | `addFullText(Video::class, 'title', ['mode' => 'boolean'])` | `add_full_text_with(Video::title, db::Search::boolean)` | `AddFullText[models.Video]("title").FullTextMode(db.Boolean)` |
@@ -77,7 +77,7 @@ Most features are available in every implementation. These are available in some
 | [Sounds Like](/columns-and-relationships#sounds-like) | `soundsLike` | No. On MySQL, filter with `soundex` through `db::raw!`. | No. On MySQL, filter with `soundex` through `WhereRaw`. |
 | [Tapping into the searcher](/searching#tapping-into-the-searcher) | `tap` | No. Pass the search to a function, or use `when(true, ...)`. | No. Pass the search to a function, or use `When(true, ...)`. |
 | Adding many models in one call | `addMany` | No. Chain `add`. | No. Chain `Add`. |
-| [Full-text search through relationships](/columns-and-relationships#searching-relationships) | Yes | Yes | No. Filter the model's query with `WhereHas` and `db.FullText`. |
+| [Full-text search through relationships](/columns-and-relationships#searching-relationships) | Yes | Yes | No. Filter the model's query with `HasWhere` and `db.FullText`. |
 | [Adding the model type to each result](/results#model-identifier) | `includeModelType` | Serde's `tag` | No. Map each result with the paginator's `Map` method. |
 | [JSON path columns](/columns-and-relationships#multiple-columns-per-model), such as `'title->nl'` | Yes | No | Yes |
 | Table prefixes | Yes | No, because Laravel Rust connections have no table prefix | No, because Laravel Go connections have no table prefix |

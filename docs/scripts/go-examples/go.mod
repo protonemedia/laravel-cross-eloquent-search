@@ -3,8 +3,8 @@ module app
 go 1.27
 
 require (
-	github.com/protonemedia/laravel-go-cross-model-search v0.0.0-20261211174350-6fa80f5ea369
-	go.laravel.com v0.3.0
+	github.com/protonemedia/laravel-go-cross-model-search v0.1.0-beta.2
+	go.laravel.com v0.5.0
 )
 
 require (
@@ -15,4 +15,6 @@ require (
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 )
