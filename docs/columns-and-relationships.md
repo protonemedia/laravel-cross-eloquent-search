@@ -302,7 +302,7 @@ The columns you list together need one full-text index, such as `$table->fullTex
 
 ### Searching Relationships {#searching-relationships}
 
-To search through relationships with full-text search, pass an array whose keys are the relationships and whose values are their columns in Laravel PHP. In Laravel Rust, pass `through` with the related columns. Laravel Go's `AddFullText` doesn't search through relationships yet, so filter the model's query with `WhereHas` and the framework's `db.FullText` condition, and add it without columns:
+To search through relationships with full-text search, pass an array whose keys are the relationships and whose values are their columns in Laravel PHP. In Laravel Rust, pass `through` with the related columns. Laravel Go's `AddFullText` doesn't search through relationships yet, so filter the model's query with `HasWhere` and the framework's `db.FullText` condition, and add it without columns:
 
 ::: code-group
 
@@ -343,10 +343,10 @@ Hit::search("framework -css")
 terms := "framework -css"
 
 pages := model.Query[models.Page]().
-	WhereHas("posts", func(q *model.Builder[models.Post]) *model.Builder[models.Post] {
+	HasWhere("posts", func(q *model.Builder[models.Post]) *model.Builder[models.Post] {
 		return q.WhereFullText(db.FullText{Columns: []string{"title", "body"}, Terms: terms})
 	}).
-	OrWhereHas("sections", func(q *model.Builder[models.Section]) *model.Builder[models.Section] {
+	OrHasWhere("sections", func(q *model.Builder[models.Section]) *model.Builder[models.Section] {
 		return q.WhereFullText(db.FullText{Columns: []string{"title", "subtitle", "body"}, Terms: terms})
 	})
 
