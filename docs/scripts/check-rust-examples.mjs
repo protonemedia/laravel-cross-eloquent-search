@@ -157,7 +157,7 @@ publish = false
 
 [dependencies]
 cross_model_search = { package = "laravel-cross-model-search", path = ${JSON.stringify(path.resolve(crate))} }
-laravel = { package = "laravel-rust", version = "0.3", default-features = false, features = ["database-sqlite", "database-postgres", "database-mysql"] }
+laravel = { package = "laravel-rust", version = "0.5", default-features = false, features = ["database-sqlite", "database-postgres", "database-mysql"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
