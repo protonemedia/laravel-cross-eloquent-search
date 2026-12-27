@@ -12,7 +12,7 @@ Laravel Cross Eloquent Search for Laravel PHP, and Cross Model Search for Larave
 | Dependency | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
 | Language | PHP 8.3 or higher | Rust 1.99 or higher, edition 2024 | Go 1.27 or higher |
-| Framework | Laravel 12.0 or higher | Laravel Rust 0.5 | Laravel Go 0.4 or 0.5 |
+| Framework | Laravel 12.0 or higher | Laravel Rust 0.5, 0.6 or 0.7 | Laravel Go 0.4 or 0.5 |
 | Database | MySQL 8.0+, PostgreSQL 12+, or SQLite 3.8+ | MySQL 8.0+, PostgreSQL 12+, or SQLite 3 | MySQL 8.0+, PostgreSQL 12+, or SQLite 3 |
 
 Sounds Like on PostgreSQL requires the `pg_trgm` extension. A Laravel Rust application enables its database driver through one of Laravel Rust's `database-sqlite`, `database-postgres`, or `database-mysql` features. A Laravel Go application registers its driver in the `Drivers` of its options, such as `sqlite.Driver`.
@@ -28,7 +28,7 @@ composer require protonemedia/laravel-cross-eloquent-search
 ```
 
 ```bash [Laravel Rust]
-cargo add laravel-cross-model-search@0.3.0-beta.1
+cargo add laravel-cross-model-search@0.3.0-beta.2
 ```
 
 ```bash [Laravel Go]
@@ -39,6 +39,12 @@ go mod tidy
 :::
 
 Laravel discovers the package's service provider, which registers the `Search` facade. The Laravel Rust package needs no registration, because a search starts from your [result type](#declaring-the-result-type). The Laravel Go package needs no registration either, because a search starts with the `crossmodelsearch.New` function. Run `go mod tidy` after `go get`, because `go.mod` lists the module as `// indirect` until your code imports it.
+
+Cargo resolves the Laravel Rust package to the newest Laravel Rust release it supports. Running `cargo update` in a Laravel Rust 0.5 or 0.6 application therefore adds Laravel Rust 0.7 next to the application's own version, and the application no longer compiles. To keep one version, point the package back to the version your application uses, such as 0.6.0:
+
+```bash
+cargo update -p laravel-rust@0.7.0 --precise 0.6.0
+```
 
 > [!WARNING]
 > Cross Model Search for Laravel Rust and Laravel Go is in beta. Releases before 1.0 may include breaking changes to its API, which the [upgrade guide](/upgrade-guide) lists.
