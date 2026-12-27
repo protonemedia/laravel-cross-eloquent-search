@@ -12,7 +12,7 @@ Laravel Cross Eloquent Search for Laravel PHP, and Cross Model Search for Larave
 | Dependency | Laravel PHP | Laravel Rust | Laravel Go |
 | --- | --- | --- | --- |
 | Language | PHP 8.3 or higher | Rust 1.99 or higher, edition 2024 | Go 1.27 or higher |
-| Framework | Laravel 12.0 or higher | Laravel Rust 0.5, 0.6 or 0.7 | Laravel Go 0.4 or 0.5 |
+| Framework | Laravel 12.0 or higher | Laravel Rust 0.5, 0.6 or 0.7 | Laravel Go 0.4 to 0.7 |
 | Database | MySQL 8.0+, PostgreSQL 12+, or SQLite 3.8+ | MySQL 8.0+, PostgreSQL 12+, or SQLite 3 | MySQL 8.0+, PostgreSQL 12+, or SQLite 3 |
 
 Sounds Like on PostgreSQL requires the `pg_trgm` extension. A Laravel Rust application enables its database driver through one of Laravel Rust's `database-sqlite`, `database-postgres`, or `database-mysql` features. A Laravel Go application registers its driver in the `Drivers` of its options, such as `sqlite.Driver`.
@@ -32,7 +32,7 @@ cargo add laravel-cross-model-search@0.3.0-beta.2
 ```
 
 ```bash [Laravel Go]
-go get github.com/protonemedia/laravel-go-cross-model-search@v0.1.0-beta.2
+go get github.com/protonemedia/laravel-go-cross-model-search@v0.1.0-beta.3
 go mod tidy
 ```
 
